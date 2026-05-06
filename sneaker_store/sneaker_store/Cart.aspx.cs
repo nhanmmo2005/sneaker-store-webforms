@@ -1,8 +1,7 @@
-﻿using System;
+﻿using sneaker_store.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.UI;
 using System.Web.UI.WebControls;
 
 namespace sneaker_store
@@ -11,7 +10,84 @@ namespace sneaker_store
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                LoadCart();
+            }
+        }
 
+        private List<CartItem> GetCart()
+        {
+            var cart = Session["Cart"] as List<CartItem>;
+
+            if (cart == null)
+            {
+                cart = new List<CartItem>();
+                Session["Cart"] = cart;
+            }
+
+            return cart;
+        }
+
+        private void LoadCart()
+        {
+            var cart = GetCart();
+
+            if (cart.Count == 0)
+            {
+                pnlEmpty.Visible = true;
+                pnlCart.Visible = false;
+                return;
+            }
+
+            pnlEmpty.Visible = false;
+            pnlCart.Visible = true;
+
+            gvCart.DataSource = cart;
+            gvCart.DataBind();
+
+            decimal total = cart.Sum(x => x.Total);
+
+            litTotal.Text = total.ToString("N0") + " VNĐ";
+        }
+
+        protected void gvCart_RowCommand(object sender, GridViewCommandEventArgs e)
+        {
+            int productID = Convert.ToInt32(e.CommandArgument);
+
+            var cart = GetCart();
+
+            if (e.CommandName == "RemoveItem")
+            {
+                cart.RemoveAll(x => x.ProductID == productID);
+            }
+
+            if (e.CommandName == "UpdateItem")
+            {
+                GridViewRow row = ((Button)e.CommandSource).NamingContainer as GridViewRow;
+
+                TextBox txtQuantity = row.FindControl("txtQuantity") as TextBox;
+
+                int quantity = 1;
+
+                int.TryParse(txtQuantity.Text, out quantity);
+
+                if (quantity <= 0)
+                {
+                    quantity = 1;
+                }
+
+                var item = cart.FirstOrDefault(x => x.ProductID == productID);
+
+                if (item != null)
+                {
+                    item.Quantity = quantity;
+                }
+            }
+
+            Session["Cart"] = cart;
+
+            LoadCart();
         }
     }
 }

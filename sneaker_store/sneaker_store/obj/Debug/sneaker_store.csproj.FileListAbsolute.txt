@@ -54,3 +54,10 @@ C:\Users\Administrator\Desktop\đồ án\sneaker-store-webforms\sneaker_store\sn
 C:\Users\Administrator\Desktop\đồ án\sneaker-store-webforms\sneaker_store\sneaker_store\obj\Debug\sneaker_store.csproj.CopyComplete
 C:\Users\Administrator\Desktop\đồ án\sneaker-store-webforms\sneaker_store\sneaker_store\obj\Debug\sneaker_store.dll
 C:\Users\Administrator\Desktop\đồ án\sneaker-store-webforms\sneaker_store\sneaker_store\obj\Debug\sneaker_store.pdb
+C:\Users\Administrator\Desktop\đồ án\sneaker-store-webforms\sneaker_store\sneaker_store\bin\ExcelDataReader.dll
+C:\Users\Administrator\Desktop\đồ án\sneaker-store-webforms\sneaker_store\sneaker_store\bin\ICSharpCode.SharpZipLib.dll
+C:\Users\Administrator\Desktop\đồ án\sneaker-store-webforms\sneaker_store\sneaker_store\bin\System.Runtime.CompilerServices.Unsafe.dll
+C:\Users\Administrator\Desktop\đồ án\sneaker-store-webforms\sneaker_store\sneaker_store\bin\System.Text.Encoding.CodePages.dll
+C:\Users\Administrator\Desktop\đồ án\sneaker-store-webforms\sneaker_store\sneaker_store\bin\ExcelDataReader.pdb
+C:\Users\Administrator\Desktop\đồ án\sneaker-store-webforms\sneaker_store\sneaker_store\bin\ExcelDataReader.xml
+C:\Users\Administrator\Desktop\đồ án\sneaker-store-webforms\sneaker_store\sneaker_store\bin\System.Runtime.CompilerServices.Unsafe.xml

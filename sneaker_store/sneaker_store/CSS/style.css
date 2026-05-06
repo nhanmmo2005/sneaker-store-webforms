@@ -1,2 +1,116 @@
 ﻿body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background-color: #f5f6f8;
+    color: #222;
+}
+
+.navbar-brand {
+    letter-spacing: 1px;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #111, #333);
+    color: white;
+    padding: 80px 0;
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: 800;
+}
+
+.hero-text {
+    font-size: 18px;
+    color: #ddd;
+}
+
+.product-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.2s;
+    height: 100%;
+}
+
+    .product-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+.product-img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    background-color: #eee;
+}
+
+.product-body {
+    padding: 16px;
+}
+
+.product-name {
+    font-weight: 700;
+    font-size: 17px;
+    min-height: 45px;
+}
+
+.product-price {
+    color: #dc3545;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.old-price {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 14px;
+}
+
+.section-title {
+    font-weight: 800;
+    margin-bottom: 24px;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+.footer {
+    background-color: #111;
+    color: #ddd;
+    padding: 35px 0;
+}
+
+    .footer h5 {
+        color: white;
+        font-weight: 700;
+    }
+
+    .footer p {
+        margin-bottom: 6px;
+    }
+
+.form-box {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+.table-box {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 34px;
+    }
+
+    .hero-section {
+        padding: 50px 0;
+    }
+
+    .product-img {
+        height: 190px;
+    }
 }
