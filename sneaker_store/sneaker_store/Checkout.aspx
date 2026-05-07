@@ -63,7 +63,8 @@
                                 <div>
                                     <b><%# Eval("ProductName") %></b>
                                     <br />
-                                    <small>Số lượng: <%# Eval("Quantity") %></small>
+                                    <small>Size: <%# Eval("SizeNumber") %> | Số lượng: <%# Eval("Quantity") %></small>
+
                                 </div>
                                 <div class="fw-bold">
                                     <%# String.Format("{0:N0} VNĐ", Eval("Total")) %>

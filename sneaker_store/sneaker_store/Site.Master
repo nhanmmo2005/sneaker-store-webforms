@@ -8,55 +8,105 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="CSS/style.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+    <link href="<%= ResolveUrl("~/CSS/style.css") %>" rel="stylesheet" type="text/css" />
 
     <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
 </head>
+
 <body>
     <form id="form1" runat="server">
 
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="us-topbar">
+            <div class="container d-flex justify-content-between align-items-center">
+                <span>UrbanStep - Sneaker Store chính hãng</span>
+                <span>Hotline: 0854 75 1111</span>
+            </div>
+        </div>
+
+        <header class="us-header">
             <div class="container">
-                <a class="navbar-brand fw-bold" href="Default.aspx">UrbanStep</a>
 
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+                <div class="us-header-row">
 
-                <div class="collapse navbar-collapse" id="mainNavbar">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item"><a class="nav-link" href="Default.aspx">Trang chủ</a></li>
-                        <li class="nav-item"><a class="nav-link" href="Products.aspx">Sản phẩm</a></li>
-                        <li class="nav-item"><a class="nav-link" href="MyOrders.aspx">Đơn hàng</a></li>
-                    </ul>
-
-                    <div class="d-flex gap-2 align-items-center">
-
-                    <a href="Cart.aspx" class="btn btn-outline-light btn-sm">
-                        Giỏ hàng
+                    <a href="Default.aspx" class="us-logo">
+                        Urban<span>Step</span>
                     </a>
 
-                    <% if (Session["UserID"] == null) { %>
+                    <div class="us-search">
+                        <input type="text" id="txtMasterSearch" placeholder="Tìm kiếm sản phẩm..." />
+                        <button type="button" class="us-search-btn" onclick="searchProduct()">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
 
-                        <a href="Login.aspx" class="btn btn-light btn-sm">
-                            Đăng nhập
+                    <div class="us-header-actions">
+
+                        <% if (Session["UserID"] == null) { %>
+
+                            <a href="Login.aspx" class="us-action-item">
+                                <span class="us-action-icon">
+                                    <i class="fa-regular fa-user"></i>
+                                </span>
+                                <span>Đăng nhập<br /><b>Tài khoản</b></span>
+                            </a>
+
+                        <% } else { %>
+
+                            <div class="dropdown">
+                                <button class="us-action-item border-0 bg-transparent dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                    <span class="us-action-icon">
+                                        <i class="fa-regular fa-user"></i>
+                                    </span>
+                                    <span>Xin chào<br /><b><%= Session["FullName"] %></b></span>
+                                </button>
+
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item" href="Profile.aspx">
+                                            <i class="fa-regular fa-address-card me-2"></i>
+                                            Thông tin cá nhân
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a class="dropdown-item" href="MyOrders.aspx">
+                                            <i class="fa-solid fa-receipt me-2"></i>
+                                            Đơn hàng của tôi
+                                        </a>
+                                    </li>
+
+                                    <li><hr class="dropdown-divider" /></li>
+
+                                    <li>
+                                        <a class="dropdown-item text-danger" href="Logout.aspx">
+                                            <i class="fa-solid fa-right-from-bracket me-2"></i>
+                                            Đăng xuất
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        <% } %>
+
+                        <a href="Cart.aspx" class="us-cart-btn">
+                            <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng
                         </a>
 
-                    <% } else { %>
-
-                        <span class="text-white me-2">
-                            Xin chào,
-                            <%= Session["FullName"] %>
-                        </span>
-
-                        <a href="Logout.aspx" class="btn btn-danger btn-sm">
-                            Đăng xuất
-                        </a>
-
-                    <% } %>
+                    </div>
 
                 </div>
-                </div>
+
+            </div>
+        </header>
+
+        <nav class="us-nav">
+            <div class="container">
+                <ul class="us-menu">
+                    <li><a href="Default.aspx">Trang chủ</a></li>
+                    <li><a href="Products.aspx">Sản phẩm</a></li>
+                    <li><a href="MyOrders.aspx">Đơn hàng</a></li>
+                </ul>
             </div>
         </nav>
 
@@ -64,23 +114,29 @@
             <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
         </main>
 
-        <footer class="footer mt-5">
+        <footer class="us-footer">
             <div class="container">
                 <div class="row g-4">
+
                     <div class="col-md-4">
                         <h5>UrbanStep</h5>
                         <p>Website thương mại điện tử bán giày sneaker, running và lifestyle.</p>
                     </div>
+
+                    <div class="col-md-4">
+                        <h5>Chính sách khách hàng</h5>
+                        <p>Đổi trả trong 7 ngày</p>
+                        <p>Thanh toán khi nhận hàng</p>
+                        <p>Giao hàng toàn quốc</p>
+                    </div>
+
                     <div class="col-md-4">
                         <h5>Liên hệ</h5>
                         <p>Email: support@urbanstep.vn</p>
-                        <p>Hotline: 0900 000 000</p>
+                        <p>Hotline: 0854 75 1111</p>
+                        <p>Đà Nẵng, Việt Nam</p>
                     </div>
-                    <div class="col-md-4">
-                        <h5>Chính sách</h5>
-                        <p>Đổi trả trong 7 ngày</p>
-                        <p>Thanh toán khi nhận hàng</p>
-                    </div>
+
                 </div>
             </div>
         </footer>
@@ -88,6 +144,31 @@
     </form>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function searchProduct() {
+            var keyword = document.getElementById("txtMasterSearch").value.trim();
+
+            if (keyword === "") {
+                window.location.href = "Products.aspx";
+            } else {
+                window.location.href = "Products.aspx?search=" + encodeURIComponent(keyword);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            var input = document.getElementById("txtMasterSearch");
+
+            if (input) {
+                input.addEventListener("keypress", function (e) {
+                    if (e.key === "Enter") {
+                        e.preventDefault();
+                        searchProduct();
+                    }
+                });
+            }
+        });
+    </script>
 
     <asp:ContentPlaceHolder ID="Scripts" runat="server"></asp:ContentPlaceHolder>
 </body>

@@ -53,13 +53,16 @@ namespace sneaker_store
 
         protected void gvCart_RowCommand(object sender, GridViewCommandEventArgs e)
         {
-            int productID = Convert.ToInt32(e.CommandArgument);
+            string[] args = e.CommandArgument.ToString().Split('|');
+
+            int productID = Convert.ToInt32(args[0]);
+            int sizeNumber = Convert.ToInt32(args[1]);
 
             var cart = GetCart();
 
             if (e.CommandName == "RemoveItem")
             {
-                cart.RemoveAll(x => x.ProductID == productID);
+                cart.RemoveAll(x => x.ProductID == productID && x.SizeNumber == sizeNumber);
             }
 
             if (e.CommandName == "UpdateItem")
@@ -77,7 +80,9 @@ namespace sneaker_store
                     quantity = 1;
                 }
 
-                var item = cart.FirstOrDefault(x => x.ProductID == productID);
+                CartItem item = cart.FirstOrDefault(
+                    x => x.ProductID == productID && x.SizeNumber == sizeNumber
+                );
 
                 if (item != null)
                 {

@@ -13,6 +13,15 @@ namespace sneaker_store {
     public partial class Default {
         
         /// <summary>
+        /// pnlNoFeatured control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlNoFeatured;
+        
+        /// <summary>
         /// rptFeaturedProducts control.
         /// </summary>
         /// <remarks>
@@ -20,5 +29,23 @@ namespace sneaker_store {
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Repeater rptFeaturedProducts;
+        
+        /// <summary>
+        /// pnlNoProducts control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Panel pnlNoProducts;
+        
+        /// <summary>
+        /// rptAllProducts control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptAllProducts;
     }
 }

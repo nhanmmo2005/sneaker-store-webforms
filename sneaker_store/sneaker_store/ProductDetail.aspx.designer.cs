@@ -103,6 +103,15 @@ namespace sneaker_store {
         protected global::System.Web.UI.WebControls.Literal litDescription;
         
         /// <summary>
+        /// ddlSize control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlSize;
+        
+        /// <summary>
         /// txtQuantity control.
         /// </summary>
         /// <remarks>

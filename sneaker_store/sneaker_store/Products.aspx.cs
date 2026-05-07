@@ -16,7 +16,33 @@ namespace sneaker_store
             {
                 LoadCategories();
                 LoadBrands();
+
+                ApplyQueryStringFilter();
+
                 LoadProducts();
+            }
+        }
+
+        private void ApplyQueryStringFilter()
+        {
+            string search = Request.QueryString["search"];
+            string categoryName = Request.QueryString["categoryName"];
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                txtSearch.Text = search.Trim();
+            }
+
+            if (!string.IsNullOrEmpty(categoryName))
+            {
+                foreach (System.Web.UI.WebControls.ListItem item in ddlCategory.Items)
+                {
+                    if (item.Text.Equals(categoryName, StringComparison.OrdinalIgnoreCase))
+                    {
+                        ddlCategory.SelectedValue = item.Value;
+                        break;
+                    }
+                }
             }
         }
 

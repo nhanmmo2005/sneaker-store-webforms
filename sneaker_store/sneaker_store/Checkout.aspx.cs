@@ -44,9 +44,22 @@ namespace sneaker_store
             using (SqlConnection conn = db.GetConnection())
             {
                 string query = @"
-                    SELECT FullName, Phone
-                    FROM Users
-                    WHERE UserID=@UserID";
+            SELECT 
+                U.FullName,
+                U.Phone,
+                A.ReceiverName,
+                A.Phone AS ReceiverPhone,
+                A.AddressDetail
+            FROM Users U
+            OUTER APPLY
+            (
+                SELECT TOP 1 ReceiverName, Phone, AddressDetail
+                FROM UserAddresses
+                WHERE UserID = U.UserID
+                AND IsDefault = 1
+                ORDER BY AddressID DESC
+            ) A
+            WHERE U.UserID=@UserID";
 
                 SqlCommand cmd = new SqlCommand(query, conn);
                 cmd.Parameters.AddWithValue("@UserID", Session["UserID"]);
@@ -57,8 +70,16 @@ namespace sneaker_store
 
                 if (reader.Read())
                 {
-                    txtReceiverName.Text = reader["FullName"].ToString();
-                    txtPhone.Text = reader["Phone"].ToString();
+                    string fullName = reader["FullName"].ToString();
+                    string phone = reader["Phone"].ToString();
+
+                    string receiverName = reader["ReceiverName"].ToString();
+                    string receiverPhone = reader["ReceiverPhone"].ToString();
+                    string address = reader["AddressDetail"].ToString();
+
+                    txtReceiverName.Text = receiverName == "" ? fullName : receiverName;
+                    txtPhone.Text = receiverPhone == "" ? phone : receiverPhone;
+                    txtAddress.Text = address;
                 }
             }
         }
@@ -184,12 +205,13 @@ namespace sneaker_store
         private void InsertOrderDetail(SqlConnection conn, SqlTransaction tran, int orderID, CartItem item)
         {
             string query = @"
-                INSERT INTO OrderDetails(OrderID, ProductID, SizeNumber, Quantity, Price)
-                VALUES(@OrderID, @ProductID, NULL, @Quantity, @Price)";
+        INSERT INTO OrderDetails(OrderID, ProductID, SizeNumber, Quantity, Price)
+        VALUES(@OrderID, @ProductID, @SizeNumber, @Quantity, @Price)";
 
             SqlCommand cmd = new SqlCommand(query, conn, tran);
             cmd.Parameters.AddWithValue("@OrderID", orderID);
             cmd.Parameters.AddWithValue("@ProductID", item.ProductID);
+            cmd.Parameters.AddWithValue("@SizeNumber", item.SizeNumber);
             cmd.Parameters.AddWithValue("@Quantity", item.Quantity);
             cmd.Parameters.AddWithValue("@Price", item.Price);
 
@@ -198,19 +220,33 @@ namespace sneaker_store
 
         private void UpdateStock(SqlConnection conn, SqlTransaction tran, CartItem item)
         {
-            string query = @"
-                UPDATE Products
-                SET Stock = CASE 
-                    WHEN Stock - @Quantity < 0 THEN 0 
-                    ELSE Stock - @Quantity 
-                END
-                WHERE ProductID=@ProductID";
+            string updateProductSize = @"
+        UPDATE ProductSizes
+        SET Quantity = CASE 
+            WHEN Quantity - @Quantity < 0 THEN 0 
+            ELSE Quantity - @Quantity 
+        END
+        WHERE ProductID=@ProductID
+        AND SizeNumber=@SizeNumber";
 
-            SqlCommand cmd = new SqlCommand(query, conn, tran);
-            cmd.Parameters.AddWithValue("@Quantity", item.Quantity);
-            cmd.Parameters.AddWithValue("@ProductID", item.ProductID);
+            SqlCommand cmdSize = new SqlCommand(updateProductSize, conn, tran);
+            cmdSize.Parameters.AddWithValue("@Quantity", item.Quantity);
+            cmdSize.Parameters.AddWithValue("@ProductID", item.ProductID);
+            cmdSize.Parameters.AddWithValue("@SizeNumber", item.SizeNumber);
+            cmdSize.ExecuteNonQuery();
 
-            cmd.ExecuteNonQuery();
+            string updateProductStock = @"
+        UPDATE Products
+        SET Stock = CASE 
+            WHEN Stock - @Quantity < 0 THEN 0 
+            ELSE Stock - @Quantity 
+        END
+        WHERE ProductID=@ProductID";
+
+            SqlCommand cmdProduct = new SqlCommand(updateProductStock, conn, tran);
+            cmdProduct.Parameters.AddWithValue("@Quantity", item.Quantity);
+            cmdProduct.Parameters.AddWithValue("@ProductID", item.ProductID);
+            cmdProduct.ExecuteNonQuery();
         }
 
         private void ShowMessage(string message, bool success)

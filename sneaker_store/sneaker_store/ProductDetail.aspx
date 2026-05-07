@@ -113,30 +113,39 @@
 
                         </div>
 
-                        <div class="row g-3 align-items-center">
+                       <div class="row g-3 align-items-center">
 
-                            <div class="col-md-3">
+    <div class="col-md-4">
+        <label class="form-label fw-bold">Chọn size</label>
 
-                                <asp:TextBox ID="txtQuantity"
-                                    runat="server"
-                                    CssClass="form-control"
-                                    Text="1"
-                                    TextMode="Number">
-                                </asp:TextBox>
+        <asp:DropDownList ID="ddlSize"
+            runat="server"
+            CssClass="form-select">
+        </asp:DropDownList>
+    </div>
 
-                            </div>
+    <div class="col-md-3">
+        <label class="form-label fw-bold">Số lượng</label>
 
-                            <div class="col-md-9">
+        <asp:TextBox ID="txtQuantity"
+            runat="server"
+            CssClass="form-control"
+            Text="1"
+            TextMode="Number">
+        </asp:TextBox>
+    </div>
 
-                                <asp:Button ID="btnAddToCart"
-                                    runat="server"
-                                    Text="Thêm vào giỏ hàng"
-                                    CssClass="btn btn-dark w-100 py-2"
-                                    OnClick="btnAddToCart_Click" />
+    <div class="col-md-5">
+        <label class="form-label d-block">&nbsp;</label>
 
-                            </div>
+        <asp:Button ID="btnAddToCart"
+            runat="server"
+            Text="Thêm vào giỏ hàng"
+            CssClass="btn btn-dark w-100"
+            OnClick="btnAddToCart_Click" />
+    </div>
 
-                        </div>
+</div>
 
                         <asp:Label ID="lblMessage"
                             runat="server"

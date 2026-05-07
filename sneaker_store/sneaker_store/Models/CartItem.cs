@@ -12,6 +12,8 @@
 
         public int Quantity { get; set; }
 
+        public int SizeNumber { get; set; }
+
         public decimal Total
         {
             get
