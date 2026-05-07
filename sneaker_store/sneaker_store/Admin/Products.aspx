@@ -192,6 +192,13 @@
                                     CssClass='<%# Convert.ToBoolean(Eval("IsActive")) ? "btn btn-sm btn-danger mb-1" : "btn btn-sm btn-success mb-1" %>'
                                     CommandName="ToggleStatus"
                                     CommandArgument='<%# Eval("ProductID") %>' />
+                                <asp:Button ID="btnDelete"
+    runat="server"
+    Text="Xóa"
+    CssClass="btn btn-sm btn-outline-danger mb-1"
+    CommandName="DeleteProduct"
+    CommandArgument='<%# Eval("ProductID") %>'
+    OnClientClick="return confirm('Bạn có chắc muốn xóa vĩnh viễn sản phẩm này không?');" />
                             </ItemTemplate>
                         </asp:TemplateField>
 

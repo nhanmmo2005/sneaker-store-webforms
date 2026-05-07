@@ -298,9 +298,9 @@ namespace sneaker_store.Admin
                 using (SqlConnection conn = db.GetConnection())
                 {
                     string query = @"
-                        UPDATE Products
-                        SET IsActive = CASE WHEN IsActive = 1 THEN 0 ELSE 1 END
-                        WHERE ProductID=@ProductID";
+                UPDATE Products
+                SET IsActive = CASE WHEN IsActive = 1 THEN 0 ELSE 1 END
+                WHERE ProductID=@ProductID";
 
                     SqlCommand cmd = new SqlCommand(query, conn);
                     cmd.Parameters.AddWithValue("@ProductID", productID);
@@ -310,6 +310,37 @@ namespace sneaker_store.Admin
                 }
 
                 ShowMessage("Cập nhật trạng thái sản phẩm thành công.", true);
+                LoadProducts();
+            }
+
+            if (e.CommandName == "DeleteProduct")
+            {
+                int productID = Convert.ToInt32(e.CommandArgument);
+
+                using (SqlConnection conn = db.GetConnection())
+                {
+                    conn.Open();
+
+                    // Xóa size của sản phẩm trước
+                    string deleteSizes = @"
+                DELETE FROM ProductSizes
+                WHERE ProductID=@ProductID";
+
+                    SqlCommand cmdSizes = new SqlCommand(deleteSizes, conn);
+                    cmdSizes.Parameters.AddWithValue("@ProductID", productID);
+                    cmdSizes.ExecuteNonQuery();
+
+                    // Xóa sản phẩm
+                    string deleteProduct = @"
+                DELETE FROM Products
+                WHERE ProductID=@ProductID";
+
+                    SqlCommand cmdProduct = new SqlCommand(deleteProduct, conn);
+                    cmdProduct.Parameters.AddWithValue("@ProductID", productID);
+                    cmdProduct.ExecuteNonQuery();
+                }
+
+                ShowMessage("Xóa sản phẩm thành công.", true);
                 LoadProducts();
             }
         }

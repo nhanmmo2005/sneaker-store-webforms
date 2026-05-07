@@ -35,6 +35,7 @@
 
                     <div class="us-search">
                         <input type="text" id="txtMasterSearch" placeholder="Tìm kiếm sản phẩm..." />
+
                         <button type="button" class="us-search-btn" onclick="searchProduct()">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </button>
@@ -42,55 +43,96 @@
 
                     <div class="us-header-actions">
 
-                        <% if (Session["UserID"] == null) { %>
+                        <% if (Session["UserID"] == null && Session["AdminID"] == null) { %>
 
                             <a href="Login.aspx" class="us-action-item">
                                 <span class="us-action-icon">
                                     <i class="fa-regular fa-user"></i>
                                 </span>
-                                <span>Đăng nhập<br /><b>Tài khoản</b></span>
+
+                                <span>
+                                    Đăng nhập<br />
+                                    <b>Tài khoản</b>
+                                </span>
                             </a>
 
                         <% } else { %>
 
                             <div class="dropdown">
-                                <button class="us-action-item border-0 bg-transparent dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <button class="us-action-item border-0 bg-transparent dropdown-toggle"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+
                                     <span class="us-action-icon">
                                         <i class="fa-regular fa-user"></i>
                                     </span>
-                                    <span>Xin chào<br /><b><%= Session["FullName"] %></b></span>
+
+                                    <span>
+                                        Xin chào<br />
+                                        <b><%= Session["AdminID"] != null ? Session["AdminName"] : Session["FullName"] %></b>
+                                    </span>
                                 </button>
 
                                 <ul class="dropdown-menu dropdown-menu-end">
-                                    <li>
-                                        <a class="dropdown-item" href="Profile.aspx">
-                                            <i class="fa-regular fa-address-card me-2"></i>
-                                            Thông tin cá nhân
-                                        </a>
-                                    </li>
 
-                                    <li>
-                                        <a class="dropdown-item" href="MyOrders.aspx">
-                                            <i class="fa-solid fa-receipt me-2"></i>
-                                            Đơn hàng của tôi
-                                        </a>
-                                    </li>
+                                    <% if (Session["AdminID"] != null) { %>
 
-                                    <li><hr class="dropdown-divider" /></li>
+                                        <li>
+                                            <a class="dropdown-item" href="Admin/Dashboard.aspx">
+                                                <i class="fa-solid fa-gauge me-2"></i>
+                                                Trang quản trị
+                                            </a>
+                                        </li>
 
-                                    <li>
-                                        <a class="dropdown-item text-danger" href="Logout.aspx">
-                                            <i class="fa-solid fa-right-from-bracket me-2"></i>
-                                            Đăng xuất
-                                        </a>
-                                    </li>
+                                        <li>
+                                            <hr class="dropdown-divider" />
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item text-danger" href="Logout.aspx">
+                                                <i class="fa-solid fa-right-from-bracket me-2"></i>
+                                                Đăng xuất
+                                            </a>
+                                        </li>
+
+                                    <% } else { %>
+
+                                        <li>
+                                            <a class="dropdown-item" href="Profile.aspx">
+                                                <i class="fa-regular fa-address-card me-2"></i>
+                                                Thông tin cá nhân
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item" href="MyOrders.aspx">
+                                                <i class="fa-solid fa-receipt me-2"></i>
+                                                Đơn hàng của tôi
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <hr class="dropdown-divider" />
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item text-danger" href="Logout.aspx">
+                                                <i class="fa-solid fa-right-from-bracket me-2"></i>
+                                                Đăng xuất
+                                            </a>
+                                        </li>
+
+                                    <% } %>
+
                                 </ul>
                             </div>
 
                         <% } %>
 
                         <a href="Cart.aspx" class="us-cart-btn">
-                            <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            Giỏ hàng
                         </a>
 
                     </div>
@@ -103,9 +145,17 @@
         <nav class="us-nav">
             <div class="container">
                 <ul class="us-menu">
-                    <li><a href="Default.aspx">Trang chủ</a></li>
-                    <li><a href="Products.aspx">Sản phẩm</a></li>
-                    <li><a href="MyOrders.aspx">Đơn hàng</a></li>
+                    <li>
+                        <a href="Default.aspx">Trang chủ</a>
+                    </li>
+
+                    <li>
+                        <a href="Products.aspx">Sản phẩm</a>
+                    </li>
+
+                    <li>
+                        <a href="MyOrders.aspx">Đơn hàng</a>
+                    </li>
                 </ul>
             </div>
         </nav>
@@ -171,5 +221,6 @@
     </script>
 
     <asp:ContentPlaceHolder ID="Scripts" runat="server"></asp:ContentPlaceHolder>
+
 </body>
 </html>
