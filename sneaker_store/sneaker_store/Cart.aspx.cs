@@ -31,6 +31,8 @@ namespace sneaker_store
 
         private void LoadCart()
         {
+            lblMessage.Text = "";
+
             var cart = GetCart();
 
             if (cart.Count == 0)
@@ -63,6 +65,11 @@ namespace sneaker_store
             if (e.CommandName == "RemoveItem")
             {
                 cart.RemoveAll(x => x.ProductID == productID && x.SizeNumber == sizeNumber);
+
+                Session["Cart"] = cart;
+
+                LoadCart();
+                return;
             }
 
             if (e.CommandName == "UpdateItem")
@@ -71,13 +78,18 @@ namespace sneaker_store
 
                 TextBox txtQuantity = row.FindControl("txtQuantity") as TextBox;
 
-                int quantity = 1;
+                int quantity;
 
-                int.TryParse(txtQuantity.Text, out quantity);
-
-                if (quantity <= 0)
+                if (!int.TryParse(txtQuantity.Text.Trim(), out quantity))
                 {
-                    quantity = 1;
+                    ShowMessage("Số lượng không hợp lệ.");
+                    return;
+                }
+
+                if (quantity < 1)
+                {
+                    ShowMessage("Số lượng phải lớn hơn hoặc bằng 1.");
+                    return;
                 }
 
                 CartItem item = cart.FirstOrDefault(
@@ -88,11 +100,18 @@ namespace sneaker_store
                 {
                     item.Quantity = quantity;
                 }
+
+                Session["Cart"] = cart;
+
+                LoadCart();
+                return;
             }
+        }
 
-            Session["Cart"] = cart;
-
-            LoadCart();
+        private void ShowMessage(string message)
+        {
+            lblMessage.CssClass = "d-block mb-3 fw-bold text-danger";
+            lblMessage.Text = message;
         }
     }
 }

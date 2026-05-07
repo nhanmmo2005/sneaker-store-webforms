@@ -153,12 +153,18 @@ namespace sneaker_store
 
             int sizeNumber = Convert.ToInt32(ddlSize.SelectedValue);
 
-            int quantity = 1;
-            int.TryParse(txtQuantity.Text, out quantity);
+            int quantity;
 
-            if (quantity <= 0)
+            if (!int.TryParse(txtQuantity.Text.Trim(), out quantity))
             {
-                quantity = 1;
+                ShowMessage("Số lượng không hợp lệ.", false);
+                return;
+            }
+
+            if (quantity < 1)
+            {
+                ShowMessage("Số lượng phải lớn hơn hoặc bằng 1.", false);
+                return;
             }
 
             int availableQuantity = GetSizeQuantity(productID, sizeNumber);

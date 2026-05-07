@@ -22,6 +22,11 @@
 
         <asp:Panel ID="pnlCart" runat="server">
 
+            <asp:Label ID="lblMessage"
+                runat="server"
+                CssClass="d-block mb-3 fw-bold">
+            </asp:Label>
+
             <div class="table-box table-responsive">
 
                 <asp:GridView ID="gvCart"
@@ -60,7 +65,8 @@
                                     Text='<%# Eval("Quantity") %>'
                                     CssClass="form-control"
                                     Style="width:90px;"
-                                    TextMode="Number">
+                                    TextMode="Number"
+                                    min="1">
                                 </asp:TextBox>
                             </ItemTemplate>
                         </asp:TemplateField>

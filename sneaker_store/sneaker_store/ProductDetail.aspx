@@ -13,139 +13,94 @@
 
                 <div class="row g-5">
 
-                    <!-- IMAGE -->
-
                     <div class="col-lg-5">
-
                         <img id="imgProduct"
                             runat="server"
                             class="img-fluid rounded-4 shadow-sm w-100" />
-
                     </div>
-
-                    <!-- INFO -->
 
                     <div class="col-lg-7">
 
                         <div class="mb-2">
-
                             <span class="badge bg-dark me-2">
-                                <asp:Literal ID="litBrand"
-                                    runat="server">
-                                </asp:Literal>
+                                <asp:Literal ID="litBrand" runat="server"></asp:Literal>
                             </span>
 
                             <span class="badge bg-secondary">
-                                <asp:Literal ID="litCategory"
-                                    runat="server">
-                                </asp:Literal>
+                                <asp:Literal ID="litCategory" runat="server"></asp:Literal>
                             </span>
-
                         </div>
 
                         <h1 class="fw-bold mb-3">
-
-                            <asp:Literal ID="litName"
-                                runat="server">
-                            </asp:Literal>
-
+                            <asp:Literal ID="litName" runat="server"></asp:Literal>
                         </h1>
 
                         <div class="mb-3">
-
                             <span class="fs-2 fw-bold text-danger">
-
-                                <asp:Literal ID="litPrice"
-                                    runat="server">
-                                </asp:Literal>
-
+                                <asp:Literal ID="litPrice" runat="server"></asp:Literal>
                             </span>
 
                             <span class="old-price ms-3">
-
-                                <asp:Literal ID="litOldPrice"
-                                    runat="server">
-                                </asp:Literal>
-
+                                <asp:Literal ID="litOldPrice" runat="server"></asp:Literal>
                             </span>
-
                         </div>
 
                         <div class="mb-3">
-
                             <strong>Màu sắc:</strong>
-
                             <span class="text-muted">
-
-                                <asp:Literal ID="litColor"
-                                    runat="server">
-                                </asp:Literal>
-
+                                <asp:Literal ID="litColor" runat="server"></asp:Literal>
                             </span>
-
                         </div>
 
                         <div class="mb-3">
-
                             <strong>Tồn kho:</strong>
-
                             <span class="text-success">
-
-                                <asp:Literal ID="litStock"
-                                    runat="server">
-                                </asp:Literal>
-
+                                <asp:Literal ID="litStock" runat="server"></asp:Literal>
                             </span>
-
                         </div>
 
                         <div class="mb-4">
-
                             <strong>Mô tả sản phẩm</strong>
 
                             <p class="text-muted mt-2">
-
-                                <asp:Literal ID="litDescription"
-                                    runat="server">
-                                </asp:Literal>
-
+                                <asp:Literal ID="litDescription" runat="server"></asp:Literal>
                             </p>
-
                         </div>
 
-                       <div class="row g-3 align-items-center">
+                        <div class="row g-3 align-items-center">
 
-    <div class="col-md-4">
-        <label class="form-label fw-bold">Chọn size</label>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold">Chọn size</label>
 
-        <asp:DropDownList ID="ddlSize"
-            runat="server"
-            CssClass="form-select">
-        </asp:DropDownList>
-    </div>
+                                <asp:DropDownList ID="ddlSize"
+                                    runat="server"
+                                    CssClass="form-select">
+                                </asp:DropDownList>
+                            </div>
 
-    <div class="col-md-3">
-        <label class="form-label fw-bold">Số lượng</label>
+                            <div class="col-md-3">
+                                <label class="form-label fw-bold">Số lượng</label>
 
-        <asp:TextBox ID="txtQuantity"
-            runat="server"
-            CssClass="form-control"
-            Text="1"
-            TextMode="Number">
-        </asp:TextBox>
-    </div>
+                                <asp:TextBox ID="txtQuantity"
+                                    runat="server"
+                                    CssClass="form-control"
+                                    Text="1"
+                                    TextMode="Number"
+                                    min="1">
+                                </asp:TextBox>
+                            </div>
 
-    <div class="col-md-5">
-        <label class="form-label d-block">&nbsp;</label>
+                            <div class="col-md-5">
+                                <label class="form-label d-block">&nbsp;</label>
 
-        <asp:Button ID="btnAddToCart"
-            runat="server"
-            Text="Thêm vào giỏ hàng"
-            CssClass="btn btn-dark w-100"
-            OnClick="btnAddToCart_Click" />
-    </div>
+                                <asp:Button ID="btnAddToCart"
+                                    runat="server"
+                                    Text="Thêm vào giỏ hàng"
+                                    CssClass="btn btn-dark w-100"
+                                    OnClick="btnAddToCart_Click" />
+                            </div>
 
-</div>
+                        </div>
 
                         <asp:Label ID="lblMessage"
                             runat="server"
@@ -156,8 +111,6 @@
 
                 </div>
 
-                <!-- RELATED -->
-
                 <div class="mt-5">
 
                     <h3 class="fw-bold mb-4">
@@ -166,8 +119,7 @@
 
                     <div class="row g-4">
 
-                        <asp:Repeater ID="rptRelated"
-                            runat="server">
+                        <asp:Repeater ID="rptRelated" runat="server">
 
                             <ItemTemplate>
 
@@ -189,14 +141,10 @@
                                             </div>
 
                                             <div class="mt-3 d-grid">
-
                                                 <a href='ProductDetail.aspx?id=<%# Eval("ProductID") %>'
                                                     class="btn btn-dark">
-
                                                     Xem chi tiết
-
                                                 </a>
-
                                             </div>
 
                                         </div>
@@ -214,8 +162,6 @@
                 </div>
 
             </asp:Panel>
-
-            <!-- NOT FOUND -->
 
             <asp:Panel ID="pnlNotFound"
                 runat="server"
