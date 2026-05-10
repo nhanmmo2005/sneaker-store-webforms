@@ -106,13 +106,6 @@
                                         </li>
 
                                         <li>
-                                            <a class="dropdown-item" href="MyOrders.aspx">
-                                                <i class="fa-solid fa-receipt me-2"></i>
-                                                Đơn hàng của tôi
-                                            </a>
-                                        </li>
-
-                                        <li>
                                             <hr class="dropdown-divider" />
                                         </li>
 

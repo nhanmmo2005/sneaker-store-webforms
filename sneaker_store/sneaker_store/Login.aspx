@@ -24,13 +24,13 @@
 
                     <div class="mb-3">
                         <label class="form-label">
-                            Email / Username
+                            Email
                         </label>
 
                         <asp:TextBox ID="txtEmail"
                             runat="server"
                             CssClass="form-control"
-                            placeholder="Nhập email hoặc username">
+                            placeholder="Nhập email">
                         </asp:TextBox>
                     </div>
 

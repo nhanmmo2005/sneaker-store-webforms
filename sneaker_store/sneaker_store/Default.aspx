@@ -40,7 +40,7 @@
                     <div class="us-policy-card">
                         <i class="fa-solid fa-truck-fast"></i>
                         <b>FREESHIP</b>
-                        <span>Đơn hàng từ 2 triệu</span>
+                        <span>Miễn phí ship cho mọi đơn hàng</span>
                     </div>
                 </div>
 
